@@ -2,7 +2,7 @@
 set -euo pipefail
 
 echo ">> Crear el cluster"
-kubeadm init --kubernetes-version=v1.36.8 --apiserver-advertise-address=192.168.56.10 --pod-network-cidr=10.244.0.0/16
+kubeadm init --kubernetes-version=v1.36.8 --apiserver-advertise-address=192.168.56.10 --pod-network-cidr=10.244.0.0/16 --ignore-preflight-errors=NumCPU
 
 echo ">> Permisos de kubectl"
 export KUBECONFIG=/etc/kubernetes/admin.conf
